@@ -1,5 +1,4 @@
 /* All styling for the Animator app. Its code only attaches class names. */
-
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 100%; height: 100%; overflow: hidden; }
 
@@ -203,6 +202,130 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 }
 
 .controls input[type="range"] { width: 110px; }
+
+.snake-prediction {
+  position: fixed;
+  top: 50%;
+  left: 16px;
+  right: auto;
+  z-index: 4;
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  width: min(340px, calc(42vw - 32px));
+  transform: translateY(-50%);
+  padding: 12px;
+  border: 1px solid #756596;
+  border-radius: 8px;
+  background: rgba(21, 21, 40, 0.96);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.snake-prediction.is-open { display: grid; }
+
+.snake-prediction strong {
+  grid-column: 1 / -1;
+  color: #e8d8b0;
+  font-size: 13px;
+}
+
+.snake-prediction-swatch {
+  grid-column: 1 / -1;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+  background: #808080;
+}
+
+.snake-prediction-controls,
+.snake-accuracy-result,
+.snake-blend-inputs {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+
+.snake-prediction-controls { grid-template-columns: 1fr; }
+.snake-blend-inputs {
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #49425f;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.16);
+}
+.snake-blend-inputs > strong {
+  grid-column: 1 / -1;
+  color: #e8d8b0;
+  font-size: 11px;
+}
+.snake-blend-inputs > div {
+  display: grid;
+  gap: 4px;
+  color: #d8cde9;
+  font-size: 11px;
+}
+.snake-color-chip {
+  height: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+  background: #808080;
+}
+.snake-blend-plus {
+  padding-bottom: 4px;
+  color: #e8d8b0;
+  font-size: 18px;
+}
+.snake-accuracy-result { display: none; }
+.snake-prediction.showing-accuracy .snake-prediction-controls,
+.snake-prediction.showing-accuracy #snake-prediction-swatch,
+.snake-prediction.showing-accuracy .snake-blend-inputs { display: none; }
+.snake-prediction.showing-accuracy .snake-accuracy-result { display: grid; }
+
+.snake-accuracy-result strong {
+  color: #f0e2b8;
+  font-size: 36px;
+  line-height: 1.1;
+}
+
+.snake-accuracy-result span {
+  color: #ddd4eb;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.snake-result-color-row {
+  display: grid;
+  grid-template-columns: 1fr 54px;
+  align-items: center;
+  gap: 8px;
+}
+
+.snake-result-color-row span {
+  color: #cfc3e8;
+  font-family: system-ui, sans-serif;
+}
+
+.snake-result-color {
+  height: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 4px;
+  background: #808080;
+}
+
+.snake-accuracy-result .snake-continue {
+  justify-self: end;
+}
+
+.snake-prediction label {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 2px;
+  font-size: 11px;
+}
+
+.snake-prediction input[type="range"] { width: 100%; }
 
 .output.error {
   position: absolute;
